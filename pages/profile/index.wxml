@@ -1,0 +1,104 @@
+<view class="page">
+  <block wx:if="{{isLogin && profile}}">
+    <view class="profile-card">
+      <image wx:if="{{avatarUrl}}" class="avatar avatar--img" src="{{avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar" style="background: {{avatarColor}};">{{avatarText}}</view>
+      <view class="info">
+        <view class="name">{{profile.nickname}}</view>
+        <view class="meta">{{profile.phoneText}}{{profile.credit ? ' · 信用分 ' + profile.credit : ''}}</view>
+        <view class="intro">{{profile.intro || '这个人很勤快，什么都没留下'}}</view>
+      </view>
+      <view class="edit" bind:tap="onEditProfile">
+        <t-icon name="edit" size="36rpx" color="#ffffff" />
+      </view>
+    </view>
+
+    <view class="stats">
+      <view class="stat" bind:tap="onGoOrders" data-role="published">
+        <view class="stat-num">{{profile.publishedCount}}</view>
+        <view class="stat-label">我发布的</view>
+      </view>
+      <view class="stat" bind:tap="onGoOrders" data-role="taken">
+        <view class="stat-num">{{profile.acceptedCount}}</view>
+        <view class="stat-label">我接的</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{profile.finishedCount}}</view>
+        <view class="stat-label">已完成</view>
+      </view>
+    </view>
+
+    <view class="menu">
+      <view class="menu-item" bind:tap="onGoOrders" data-role="published">
+        <t-icon name="task" size="40rpx" color="#FA550F" />
+        <text class="menu-text">我发布的任务</text>
+        <t-icon name="chevron-right" size="36rpx" color="#cccccc" />
+      </view>
+      <view class="menu-item" bind:tap="onGoOrders" data-role="taken">
+        <t-icon name="undertake-delivery" size="40rpx" color="#0052D9" />
+        <text class="menu-text">我接的任务</text>
+        <t-icon name="chevron-right" size="36rpx" color="#cccccc" />
+      </view>
+      <view class="menu-item" bind:tap="onEditProfile">
+        <t-icon name="edit" size="40rpx" color="#7C4DFF" />
+        <text class="menu-text">编辑头像昵称</text>
+        <t-icon name="chevron-right" size="36rpx" color="#cccccc" />
+      </view>
+      <view class="menu-item" bind:tap="onAbout">
+        <t-icon name="info-circle" size="40rpx" color="#00A870" />
+        <text class="menu-text">关于跑腿小程序</text>
+        <t-icon name="chevron-right" size="36rpx" color="#cccccc" />
+      </view>
+      <view class="menu-item" bind:tap="onReset">
+        <t-icon name="refresh" size="40rpx" color="#ED7B2F" />
+        <text class="menu-text">重置演示数据</text>
+        <t-icon name="chevron-right" size="36rpx" color="#cccccc" />
+      </view>
+      <view class="menu-item" bind:tap="onLogout">
+        <t-icon name="logout" size="40rpx" color="#E34D59" />
+        <text class="menu-text menu-text--danger">退出登录</text>
+        <t-icon name="chevron-right" size="36rpx" color="#cccccc" />
+      </view>
+    </view>
+  </block>
+
+  <view class="loading-wrap" wx:elif="{{isLogin}}">
+    <t-loading theme="circular" size="40rpx" text="加载中..." inherit-color />
+  </view>
+
+  <block wx:else>
+    <view class="profile-card profile-card--guest" bind:tap="onOpenLogin">
+      <view class="avatar avatar--guest">
+        <t-icon name="user" size="64rpx" color="#ffffff" />
+      </view>
+      <view class="info">
+        <view class="name">点击登录</view>
+        <view class="meta">登录后发布任务、接单赚赏金</view>
+      </view>
+      <t-icon name="chevron-right" size="36rpx" color="#ffffff" />
+    </view>
+
+    <view class="guest-body">
+      <view class="guest-title">登录后你可以</view>
+      <view class="guest-item">
+        <t-icon name="check-circle" size="32rpx" color="#07C160" />
+        <text class="guest-item__text">一键发布代取、代送、代办任务</text>
+      </view>
+      <view class="guest-item">
+        <t-icon name="check-circle" size="32rpx" color="#07C160" />
+        <text class="guest-item__text">空闲时间接单，赚取赏金</text>
+      </view>
+      <view class="guest-item">
+        <t-icon name="check-circle" size="32rpx" color="#07C160" />
+        <text class="guest-item__text">任务记录同步，随时查看进度</text>
+      </view>
+      <view class="guest-btn" bind:tap="onOpenLogin">
+        <t-icon name="logo-wechat-stroke" size="38rpx" color="#ffffff" />
+        <text class="guest-btn__text">微信一键登录</text>
+      </view>
+      <view class="guest-tip">登录代表你同意《用户服务协议》和《隐私政策》</view>
+    </view>
+  </block>
+
+  <login-sheet id="login-sheet" bind:success="onLoginSuccess" />
+</view>

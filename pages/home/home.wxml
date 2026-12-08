@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="type-filter">
+    <view
+      wx:for="{{typeList}}"
+      wx:key="key"
+      class="type-item {{activeType === item.key ? 'type-item--active' : ''}}"
+      bind:tap="onTypeTap"
+      data-key="{{item.key}}"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <view class="task-list" wx:if="{{taskList.length}}">
+    <task-card wx:for="{{taskList}}" wx:key="id" task="{{item}}" bind:click="onTaskClick" />
+  </view>
+
+  <view class="empty-wrap" wx:elif="{{loadStatus === 2}}">
+    <t-empty description="暂无待接单的任务" />
+  </view>
+
+  <load-more list-is-empty="{{!taskList.length}}" status="{{loadStatus}}" bind:retry="onRetry" />
+</view>

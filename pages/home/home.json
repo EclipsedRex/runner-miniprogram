@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "任务大厅",
+  "onReachBottomDistance": 10,
+  "backgroundTextStyle": "light",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "task-card": "/components/task-card/index",
+    "load-more": "/components/load-more/index",
+    "t-empty": "tdesign-miniprogram/empty/empty"
+  }
+}

@@ -1,0 +1,104 @@
+<t-popup
+  visible="{{visible}}"
+  placement="bottom"
+  prevent-scroll-through
+  bind:visible-change="onVisibleChange"
+>
+  <view class="login-sheet">
+    <view class="login-sheet__close" bind:tap="onCloseTap">
+      <t-icon name="close" size="40rpx" color="#999999" />
+    </view>
+
+    <view class="login-sheet__head">
+      <view class="login-sheet__logo">
+        <t-icon name="undertake-delivery" size="54rpx" color="#ffffff" />
+      </view>
+      <view class="login-sheet__title">
+        {{step === 'login' ? '欢迎使用跑腿' : (mode === 'edit' ? '编辑个人资料' : '完善个人资料')}}
+      </view>
+      <view class="login-sheet__subtitle">
+        {{step === 'login' ? '登录后即可发布任务、接单赚赏金' : '设置头像和昵称，让对方更容易认出你'}}
+      </view>
+    </view>
+
+    <block wx:if="{{step === 'login'}}">
+      <view class="benefits">
+        <view class="benefit">
+          <t-icon name="check-circle" size="30rpx" color="#07C160" />
+          <text class="benefit__text">微信一键登录，无需注册</text>
+        </view>
+        <view class="benefit">
+          <t-icon name="check-circle" size="30rpx" color="#07C160" />
+          <text class="benefit__text">登录后任务记录云端同步</text>
+        </view>
+        <view class="benefit">
+          <t-icon name="check-circle" size="30rpx" color="#07C160" />
+          <text class="benefit__text">严格保护你的个人信息</text>
+        </view>
+      </view>
+
+      <view class="agree-row" bind:tap="onAgreeTap">
+        <view class="agree-check {{agreed ? 'agree-check--on' : ''}}">
+          <t-icon wx:if="{{agreed}}" name="check" size="22rpx" color="#ffffff" />
+        </view>
+        <view class="agree-text">
+          <text>我已阅读并同意</text>
+          <text class="agree-link" catch:tap="onViewAgreement" data-type="user">《用户服务协议》</text>
+          <text>和</text>
+          <text class="agree-link" catch:tap="onViewAgreement" data-type="privacy">《隐私政策》</text>
+        </view>
+      </view>
+
+      <view class="btn-wechat {{loading ? 'btn-wechat--loading' : ''}}" bind:tap="onLoginTap">
+        <t-loading wx:if="{{loading}}" theme="circular" size="34rpx" inherit-color />
+        <t-icon wx:else name="logo-wechat-stroke" size="40rpx" color="#ffffff" />
+        <text class="btn-wechat__text">{{loading ? '登录中...' : '微信一键登录'}}</text>
+      </view>
+
+      <view class="error" wx:if="{{error}}">{{error}}</view>
+
+      <view class="safe-tip">登录代表你同意我们按《隐私政策》处理你的信息</view>
+    </block>
+
+    <block wx:else>
+      <view class="profile-form">
+        <view class="profile-row">
+          <view class="profile-row__label">头像</view>
+          <button class="avatar-picker" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+            <image wx:if="{{avatar}}" class="avatar-img" src="{{avatar}}" mode="aspectFill" />
+            <view wx:else class="avatar-placeholder">{{avatarText}}</view>
+            <view class="avatar-edit">
+              <t-icon name="camera" size="24rpx" color="#ffffff" />
+            </view>
+          </button>
+          <view class="profile-row__hint">点击选择微信头像</view>
+        </view>
+
+        <view class="profile-row">
+          <view class="profile-row__label">昵称</view>
+          <input
+            class="nickname-input"
+            type="nickname"
+            value="{{nickname}}"
+            maxlength="20"
+            placeholder="请输入昵称"
+            placeholder-class="nickname-placeholder"
+            bind:input="onNicknameInput"
+            bind:blur="onNicknameBlur"
+          />
+        </view>
+      </view>
+
+      <view class="btn-wechat {{loading ? 'btn-wechat--loading' : ''}}" bind:tap="onSaveProfile">
+        <t-loading wx:if="{{loading}}" theme="circular" size="34rpx" inherit-color />
+        <text class="btn-wechat__text">
+          {{loading ? '保存中...' : (mode === 'edit' ? '保存资料' : '保存并进入')}}
+        </text>
+      </view>
+
+      <view class="skip" wx:if="{{mode === 'login'}}" bind:tap="onSkipProfile">暂不设置，直接进入</view>
+
+      <view class="error" wx:if="{{error}}">{{error}}</view>
+    </block>
+  </view>
+</t-popup>

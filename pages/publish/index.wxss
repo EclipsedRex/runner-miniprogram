@@ -1,0 +1,219 @@
+.page {
+  min-height: 100vh;
+  /* 为「提交栏 + 自定义 tabBar」预留滚动空间 */
+  padding-bottom: calc(300rpx + env(safe-area-inset-bottom));
+  background: #f8f8f8;
+}
+
+.login-banner {
+  display: flex;
+  align-items: center;
+  margin: 20rpx 24rpx 0;
+  padding: 22rpx 24rpx;
+  background: #fff7f3;
+  border-radius: 16rpx;
+}
+
+.login-banner__text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #fa550f;
+  margin-left: 12rpx;
+}
+
+.section {
+  background: #fff;
+  margin: 20rpx 24rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #282828;
+  margin-bottom: 20rpx;
+}
+
+.type-grid {
+  display: flex;
+}
+
+.type-card {
+  flex: 1;
+  border: 2rpx solid #f0f0f0;
+  border-radius: 16rpx;
+  padding: 24rpx 16rpx;
+  margin-right: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.type-card:last-child {
+  margin-right: 0;
+}
+
+.type-card--active {
+  border-color: #fa550f;
+  background: #fff7f3;
+}
+
+.type-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #282828;
+  margin-top: 8rpx;
+}
+
+.type-desc {
+  font-size: 20rpx;
+  color: #9b9b9b;
+  margin-top: 6rpx;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f2f2f2;
+}
+
+.cell:last-child {
+  border-bottom: none;
+}
+
+.cell-label {
+  flex: none;
+  width: 140rpx;
+  font-size: 28rpx;
+  color: #282828;
+}
+
+.cell--textarea {
+  align-items: flex-start;
+}
+
+.addr-block {
+  border-bottom: 1rpx solid #f2f2f2;
+  padding-bottom: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.addr-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.addr-block__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.addr-block__label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #282828;
+}
+
+.addr-block__locate {
+  display: flex;
+  align-items: center;
+  color: #fa550f;
+  font-size: 24rpx;
+}
+
+.reward-input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.reward-symbol {
+  font-size: 32rpx;
+  color: #fa550f;
+  font-weight: 600;
+  margin-right: 8rpx;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.preset-chip {
+  padding: 10rpx 26rpx;
+  border-radius: 28rpx;
+  background: #fff7f3;
+  color: #fa550f;
+  font-size: 26rpx;
+  margin: 0 16rpx 16rpx 0;
+}
+
+.option-block {
+  margin-top: 20rpx;
+}
+
+.option-label {
+  font-size: 26rpx;
+  color: #9b9b9b;
+  margin-bottom: 14rpx;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 10rpx 24rpx;
+  border-radius: 28rpx;
+  background: #f5f5f5;
+  color: #666;
+  font-size: 26rpx;
+  margin: 0 16rpx 16rpx 0;
+}
+
+.chip--active {
+  background: #fa550f;
+  color: #fff;
+}
+
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  /* 抬到自定义 tabBar 上方：tabBar 高度 = 80rpx + 上下各 16rpx 外边距 + 安全区 */
+  bottom: calc(112rpx + env(safe-area-inset-bottom));
+  z-index: 10;
+  padding: 20rpx 24rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+}
+
+.btn--primary {
+  background: #fa550f;
+  color: #fff;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--disabled {
+  opacity: 0.6;
+}

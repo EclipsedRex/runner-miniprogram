@@ -1,0 +1,107 @@
+.page {
+  min-height: 100vh;
+  /* 底部自定义 tabBar 为 fixed 定位，预留滚动空间 */
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+}
+
+.role-tabs {
+  display: flex;
+  background: #fff;
+  padding: 20rpx 24rpx 0;
+}
+
+.role-tab {
+  flex: 1;
+  text-align: center;
+  font-size: 30rpx;
+  color: #666;
+  padding-bottom: 20rpx;
+  position: relative;
+}
+
+.role-tab--active {
+  color: #282828;
+  font-weight: 600;
+}
+
+.role-tab--active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: #fa550f;
+}
+
+.status-tabs {
+  display: flex;
+  background: #fff;
+  padding: 12rpx 24rpx 20rpx;
+  border-bottom: 1rpx solid #f2f2f2;
+}
+
+.status-tab {
+  flex: none;
+  padding: 8rpx 24rpx;
+  margin-right: 16rpx;
+  border-radius: 28rpx;
+  background: #f5f5f5;
+  color: #666;
+  font-size: 24rpx;
+}
+
+.status-tab--active {
+  background: #fa550f;
+  color: #fff;
+}
+
+.empty-wrap {
+  padding-top: 160rpx;
+}
+
+.guest-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 200rpx 60rpx 0;
+}
+
+.guest-state__icon {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guest-state__title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #282828;
+  margin-top: 32rpx;
+}
+
+.guest-state__desc {
+  font-size: 26rpx;
+  color: #9b9b9b;
+  margin-top: 12rpx;
+}
+
+.guest-state__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 360rpx;
+  height: 88rpx;
+  margin-top: 48rpx;
+  border-radius: 44rpx;
+  background: #07c160;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 500;
+}

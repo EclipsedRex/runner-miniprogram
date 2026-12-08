@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# 微信开发者工具本地配置
+project.private.config.json
+
+# 前后端分仓：后端代码在独立仓库中维护
+server/
+
+# 本地报告与临时产物
+output/
+.workbuddy/
+*.log

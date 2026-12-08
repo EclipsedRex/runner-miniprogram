@@ -1,0 +1,30 @@
+<view class="task-card" bind:tap="onTap" wx:if="{{task}}">
+  <view class="task-card__header">
+    <view class="task-card__type" style="background: {{task.typeColor}};">{{task.typeLabel}}</view>
+    <view class="task-card__title text-line1">{{task.title}}</view>
+    <view wx:if="{{showStatus}}" class="task-card__status" style="color: {{task.statusColor}};">{{task.statusLabel}}</view>
+  </view>
+
+  <view class="task-card__route">
+    <view class="route-item">
+      <view class="dot dot--from"></view>
+      <text class="route-text text-line1">{{task.from.name}}</text>
+    </view>
+    <view class="route-item">
+      <view class="dot dot--to"></view>
+      <text class="route-text text-line1">{{task.to.name}}</text>
+    </view>
+  </view>
+
+  <view class="task-card__footer">
+    <view class="publisher">
+      <image wx:if="{{publisherAvatar}}" class="avatar avatar--img" src="{{publisherAvatar}}" mode="aspectFill" />
+      <view wx:else class="avatar" style="background: {{publisherColor}};">{{publisherText}}</view>
+      <text class="nick">{{task.publisher.nickname}}</text>
+    </view>
+    <view class="meta">
+      <text class="expect">期望{{task.expectTime}}</text>
+      <view class="reward">¥<text class="reward-num">{{task.rewardText}}</text></view>
+    </view>
+  </view>
+</view>

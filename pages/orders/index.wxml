@@ -1,0 +1,48 @@
+<view class="page">
+  <block wx:if="{{isLogin}}">
+    <view class="role-tabs">
+      <view
+        wx:for="{{roleTabs}}"
+        wx:key="key"
+        class="role-tab {{role === item.key ? 'role-tab--active' : ''}}"
+        bind:tap="onRoleTap"
+        data-key="{{item.key}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+
+    <view class="status-tabs">
+      <view
+        wx:for="{{statusTabs}}"
+        wx:key="key"
+        class="status-tab {{status === item.key ? 'status-tab--active' : ''}}"
+        bind:tap="onStatusTap"
+        data-key="{{item.key}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+
+    <view class="task-list" wx:if="{{taskList.length}}">
+      <task-card wx:for="{{taskList}}" wx:key="id" task="{{item}}" show-status bind:click="onTaskClick" />
+    </view>
+
+    <view class="empty-wrap" wx:elif="{{loadStatus === 2}}">
+      <t-empty description="{{role === 'taken' ? '暂无接单记录' : '暂无发布记录'}}" />
+    </view>
+
+    <load-more list-is-empty="{{!taskList.length}}" status="{{loadStatus}}" bind:retry="onRetry" />
+  </block>
+
+  <view class="guest-state" wx:else>
+    <view class="guest-state__icon">
+      <t-icon name="task" size="96rpx" color="#d9d9d9" />
+    </view>
+    <view class="guest-state__title">登录后查看我的订单</view>
+    <view class="guest-state__desc">你发布和承接的任务都会显示在这里</view>
+    <view class="guest-state__btn" bind:tap="onLogin">微信一键登录</view>
+  </view>
+
+  <login-sheet id="login-sheet" bind:success="onLoginSuccess" />
+</view>

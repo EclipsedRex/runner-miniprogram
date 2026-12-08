@@ -1,0 +1,184 @@
+<view class="page">
+  <view class="login-banner" wx:if="{{!isLogin}}" bind:tap="onOpenLogin">
+    <t-icon name="user-circle" size="36rpx" color="#FA550F" />
+    <text class="login-banner__text">登录后即可发布任务，点击登录</text>
+    <t-icon name="chevron-right" size="30rpx" color="#bbbbbb" />
+  </view>
+
+  <view class="section">
+    <view class="section-title">任务类型</view>
+    <view class="type-grid">
+      <view
+        wx:for="{{types}}"
+        wx:key="key"
+        class="type-card {{typeIndex === index ? 'type-card--active' : ''}}"
+        bind:tap="onTypeTap"
+        data-index="{{index}}"
+      >
+        <t-icon name="{{item.icon}}" size="44rpx" color="{{typeIndex === index ? '#FA550F' : '#999999'}}" />
+        <view class="type-label">{{item.label}}</view>
+        <view class="type-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">任务信息</view>
+    <view class="cell">
+      <view class="cell-label">标题</view>
+      <t-input
+        value="{{form.title}}"
+        placeholder="简要描述任务，如：帮取一个快递"
+        borderless
+        bind:change="onFieldInput"
+        data-field="title"
+      />
+    </view>
+    <view class="cell cell--textarea">
+      <view class="cell-label">描述</view>
+      <t-textarea
+        style="flex: 1; min-width: 0;"
+        value="{{form.description}}"
+        placeholder="补充物品信息、取件码、注意事项等"
+        maxlength="200"
+        indicator
+        bind:change="onFieldInput"
+        data-field="description"
+      />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">地址信息</view>
+    <view class="addr-block">
+      <view class="addr-block__head">
+        <text class="addr-block__label">取件地址</text>
+        <view class="addr-block__locate" bind:tap="onChooseLocation" data-field="from">
+          <t-icon name="location" size="32rpx" color="#FA550F" />
+          <text>地图选点</text>
+        </view>
+      </view>
+      <t-input
+        value="{{form.from.name}}"
+        placeholder="地点名称（如：菜鸟驿站东门店）"
+        borderless
+        bind:change="onAddressInput"
+        data-field="from"
+        data-sub="name"
+      />
+      <t-input
+        value="{{form.from.detail}}"
+        placeholder="详细地址（如：3号柜）"
+        borderless
+        bind:change="onAddressInput"
+        data-field="from"
+        data-sub="detail"
+      />
+    </view>
+    <view class="addr-block">
+      <view class="addr-block__head">
+        <text class="addr-block__label">送达地址</text>
+        <view class="addr-block__locate" bind:tap="onChooseLocation" data-field="to">
+          <t-icon name="location" size="32rpx" color="#FA550F" />
+          <text>地图选点</text>
+        </view>
+      </view>
+      <t-input
+        value="{{form.to.name}}"
+        placeholder="地点名称（如：3号宿舍楼）"
+        borderless
+        bind:change="onAddressInput"
+        data-field="to"
+        data-sub="name"
+      />
+      <t-input
+        value="{{form.to.detail}}"
+        placeholder="详细地址（如：一楼大厅）"
+        borderless
+        bind:change="onAddressInput"
+        data-field="to"
+        data-sub="detail"
+      />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">联系人</view>
+    <view class="cell">
+      <view class="cell-label">姓名</view>
+      <t-input value="{{form.contactName}}" placeholder="联系人称呼" borderless bind:change="onFieldInput" data-field="contactName" />
+    </view>
+    <view class="cell">
+      <view class="cell-label">电话</view>
+      <t-input
+        value="{{form.contactPhone}}"
+        type="number"
+        maxlength="11"
+        placeholder="联系电话"
+        borderless
+        bind:change="onFieldInput"
+        data-field="contactPhone"
+      />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">赏金与时效</view>
+    <view class="cell">
+      <view class="cell-label">赏金</view>
+      <view class="reward-input">
+        <text class="reward-symbol">¥</text>
+        <t-input value="{{reward}}" type="digit" placeholder="0" borderless bind:change="onRewardInput" />
+      </view>
+    </view>
+    <view class="preset-row">
+      <view
+        wx:for="{{rewardPresets}}"
+        wx:key="*this"
+        class="preset-chip"
+        bind:tap="onRewardPreset"
+        data-value="{{item}}"
+      >
+        ¥{{item}}
+      </view>
+    </view>
+
+    <view class="option-block">
+      <view class="option-label">期望送达</view>
+      <view class="chip-row">
+        <view
+          wx:for="{{expectOptions}}"
+          wx:key="*this"
+          class="chip {{expectIndex === index ? 'chip--active' : ''}}"
+          bind:tap="onExpectTap"
+          data-index="{{index}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="option-block">
+      <view class="option-label">物品重量</view>
+      <view class="chip-row">
+        <view
+          wx:for="{{weightOptions}}"
+          wx:key="*this"
+          class="chip {{weightIndex === index ? 'chip--active' : ''}}"
+          bind:tap="onWeightTap"
+          data-index="{{index}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="submit-bar">
+    <view class="btn btn--primary btn--block {{submitting ? 'btn--disabled' : ''}}" bind:tap="onSubmit">
+      {{submitting ? '发布中...' : '发布任务'}}
+    </view>
+  </view>
+
+  <login-sheet id="login-sheet" bind:success="onLoginSuccess" bind:close="onLoginClose" />
+</view>
