@@ -74,7 +74,7 @@ mock 模式下：
 | `services/user/fetchProfile.js` | 个人中心数据（登录后） |
 | `components/login-sheet/*` | 登录授权弹窗（登录 + 完善资料 + 编辑资料） |
 | `pages/agreement/*` | 用户服务协议 / 隐私政策 |
-| `server/index.js` | 零依赖 Node 示例后端（可选） |
+| [runner-server](https://github.com/EclipsedRex/runner-server) | 独立仓库：零依赖 Node 示例后端 |
 
 页面接入方式：
 
@@ -111,23 +111,27 @@ export const config = {
 
 ### 2. 启动示例后端（可选，本地联调）
 
-项目自带零依赖 Node 服务，无需 `npm install`：
+后端代码在独立仓库 [runner-server](https://github.com/EclipsedRex/runner-server)，零依赖：
 
 ```bash
+git clone https://github.com/EclipsedRex/runner-server.git
+cd runner-server
+
 # 无 AppSecret 时用假登录，先跑通前后端链路
-DEV_FAKE_LOGIN=1 node server/index.js
+npm start
 ```
 
 Windows PowerShell：
 
 ```powershell
-$env:DEV_FAKE_LOGIN='1'; node server/index.js
+$env:DEV_FAKE_LOGIN='1'; npm start
 ```
 
 真实微信登录：
 
 ```bash
-APPID=wx你的AppID APPSECRET=你的AppSecret node server/index.js
+# PowerShell
+$env:APPID='wx你的AppID'; $env:APPSECRET='你的AppSecret'; npm start
 ```
 
 如果使用自己的后端，按下一节的接口契约实现即可。
