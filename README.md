@@ -17,6 +17,8 @@
 
 前后端分仓维护：本仓库只包含小程序前端，登录示例后端在 `runner-server` 仓库。
 
+> 本机已配置 GitHub 持久凭证：项目内直接 `git push` 即可，无需再次登录；GitHub API 可用 `node scripts/github-api.js`。详见 [docs/github-setup.md](docs/github-setup.md)。
+
 ## :sparkles: 功能
 
 - **任务大厅**：按任务类型筛选，展示待接单任务
